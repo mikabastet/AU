@@ -12,8 +12,6 @@ const SITE_CONFIG=Object.freeze({
   vatStatus:"[COMPLETAR: indicar si los precios incluyen IVA]",
   turnstileCookies:"[COMPLETAR: comprobar si Turnstile instala cookies]"
 });
-const COOKIES_ANALITICA=false;
-
 (function(){if(matchMedia("(max-width:339px)").matches){var widget=document.querySelector(".cf-turnstile");if(widget)widget.setAttribute("data-size","compact")}})();
 
 (function(){
@@ -34,29 +32,47 @@ const COOKIES_ANALITICA=false;
     if(block)block.hidden=false;
     if(node.tagName==="A")node.href="mailto:"+value;
   });
-  if(COOKIES_ANALITICA){
-    var cookieBanner=document.getElementById("cookieBanner");
+  var cookieBanner=document.getElementById("cookieBanner");
+  if(cookieBanner){
     var cookieSettingsLink=document.getElementById("cookieSettingsLink");
     var cookiePreferences=document.getElementById("cookiePreferences");
     var analyticsConsent=document.getElementById("analyticsConsent");
+    var acceptCookies=document.getElementById("acceptCookies");
+    var rejectCookies=document.getElementById("rejectCookies");
+    var configureCookies=document.getElementById("configureCookies");
+    var saveCookiePreferences=document.getElementById("saveCookiePreferences");
     var storedCookieChoice=window.localStorage.getItem("340-cookie-consent");
-    cookieSettingsLink.hidden=false;
-    if(!storedCookieChoice)cookieBanner.hidden=false;
-    else analyticsConsent.checked=JSON.parse(storedCookieChoice).analytics===true;
+    function setCookieBannerOpen(open){
+      cookieBanner.hidden=!open;
+      document.body.classList.toggle("cookie-consent-open",open);
+    }
+    if(storedCookieChoice){
+      var cookieChoice=JSON.parse(storedCookieChoice);
+      analyticsConsent.checked=cookieChoice.analytics===true;
+    }else{
+      setCookieBannerOpen(true);
+    }
     function storeCookieChoice(analytics){
       window.localStorage.setItem("340-cookie-consent",JSON.stringify({necessary:true,analytics:analytics}));
-      cookieBanner.hidden=true;
+      analyticsConsent.checked=analytics;
       cookiePreferences.hidden=true;
-      document.getElementById("configureCookies").setAttribute("aria-expanded","false");
+      configureCookies.setAttribute("aria-expanded","false");
+      setCookieBannerOpen(false);
     }
-    document.getElementById("acceptCookies").addEventListener("click",function(){storeCookieChoice(true)});
-    document.getElementById("rejectCookies").addEventListener("click",function(){storeCookieChoice(false)});
-    document.getElementById("configureCookies").addEventListener("click",function(){
+    acceptCookies.addEventListener("click",function(){storeCookieChoice(true)});
+    rejectCookies.addEventListener("click",function(){storeCookieChoice(false)});
+    configureCookies.addEventListener("click",function(){
       cookiePreferences.hidden=!cookiePreferences.hidden;
       this.setAttribute("aria-expanded",String(!cookiePreferences.hidden));
     });
-    document.getElementById("saveCookiePreferences").addEventListener("click",function(){storeCookieChoice(analyticsConsent.checked)});
-    cookieSettingsLink.addEventListener("click",function(){cookieBanner.hidden=false;cookiePreferences.hidden=false;document.getElementById("configureCookies").setAttribute("aria-expanded","true")});
+    saveCookiePreferences.addEventListener("click",function(){storeCookieChoice(analyticsConsent.checked)});
+    if(cookieSettingsLink){
+      cookieSettingsLink.addEventListener("click",function(){
+        setCookieBannerOpen(true);
+        cookiePreferences.hidden=false;
+        configureCookies.setAttribute("aria-expanded","true");
+      });
+    }
   }
   var themeToggle=document.getElementById("themeToggle");
   if(themeToggle)themeToggle.addEventListener("click",function(){

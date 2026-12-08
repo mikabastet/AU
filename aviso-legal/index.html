@@ -9,7 +9,7 @@
 <meta name="description" content="Aviso legal de tres40.dev: titularidad, condiciones de uso, propiedad intelectual y responsabilidad.">
 <link rel="canonical" href="https://tres40.dev/aviso-legal/">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<meta name="theme-color" content="#171516">
+<meta name="theme-color" content="#0a0a0c">
 <meta name="color-scheme" content="dark light">
 <meta property="og:site_name" content="340">
 <meta property="og:type" content="website">
@@ -33,15 +33,13 @@
 </script>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="legal-document">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<div class="ambient" aria-hidden="true"><i class="ambient-orb orb-one"></i><i class="ambient-orb orb-two"></i></div>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/" aria-label="340, inicio"><span class="brand-mark">340</span><span class="brand-caption">WEB · AUTOMATIZACIÓN</span></a>
-    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar tema">☼</button>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
-    <nav id="menu-principal" class="top-nav" aria-label="Navegación principal"><a href="/#servicios">Servicios</a><a href="/#proyectos">Proyectos</a><a href="/#metodo">Cómo trabajo</a><a href="/#contacto">Contacto</a><a class="top-link menu-cta" href="/#contacto">Hablemos <span aria-hidden="true">↗</span></a></nav>
+    <nav id="menu-principal" class="top-nav" aria-label="Navegación principal"><a href="/#servicios">Servicios</a><a href="/#proyectos">Proyectos</a><a href="/#metodo">Cómo trabajo</a><a href="/#contacto">Contacto</a><a class="top-link menu-cta" href="/#contacto">Hablemos</a></nav>
   </div>
   <button class="menu-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
 </header>
@@ -80,6 +78,19 @@
     <p class="legal-back"><a class="button-secondary" href="/">Volver al inicio</a></p>
   </section>
 </main>
+<aside id="cookieBanner" class="cookie-banner" aria-labelledby="cookieBannerTitle" hidden>
+  <h2 id="cookieBannerTitle">Preferencias de cookies</h2>
+  <p>Este sitio usa almacenamiento necesario para funcionar. No activamos analítica ni publicidad.</p>
+  <div class="cookie-actions">
+    <button id="acceptCookies" type="button">Aceptar</button>
+    <button id="rejectCookies" type="button">Rechazar</button>
+    <button id="configureCookies" type="button" aria-expanded="false" aria-controls="cookiePreferences">Configurar</button>
+  </div>
+  <div id="cookiePreferences" class="cookie-preferences" hidden>
+    <label><input id="analyticsConsent" type="checkbox"> Permitir cookies de analítica opcionales</label>
+    <div class="cookie-actions"><button id="saveCookiePreferences" type="button">Guardar selección</button></div>
+  </div>
+</aside>
 <footer class="wrap footer">
   <div class="footer-top">
     <a class="footer-brand" href="/">340 · Web, procesos y mejora digital</a>
@@ -91,7 +102,7 @@
 </footer>
 <nav class="mobile-action-bar" aria-label="Acciones rápidas">
   <a class="mobile-action-whatsapp" href="https://wa.me/34664633223" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  <a class="mobile-action-contact" href="/#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+  <a class="mobile-action-contact" href="/#contacto">Hablemos</a>
 </nav>
 <script src="/app.js"></script>
 </body>

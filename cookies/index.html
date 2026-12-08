@@ -9,7 +9,7 @@
 <meta name="description" content="Política de cookies de 340: tecnologías utilizadas y estado de las cookies opcionales.">
 <link rel="canonical" href="https://tres40.dev/cookies/">
 <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
-<meta name="theme-color" content="#171516">
+<meta name="theme-color" content="#0a0a0c">
 <meta name="color-scheme" content="dark light">
 <meta property="og:site_name" content="340">
 <meta property="og:type" content="website">
@@ -33,15 +33,13 @@
 </script>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="legal-document">
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<div class="ambient" aria-hidden="true"><i class="ambient-orb orb-one"></i><i class="ambient-orb orb-two"></i></div>
 <header class="topbar">
   <div class="topbar-inner">
     <a class="brand" href="/" aria-label="340, inicio"><span class="brand-mark">340</span><span class="brand-caption">WEB · AUTOMATIZACIÓN</span></a>
-    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Cambiar a tema claro" aria-pressed="false" title="Cambiar tema">☼</button>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span aria-hidden="true"></span></button>
-    <nav id="menu-principal" class="top-nav" aria-label="Navegación principal"><a href="/#servicios">Servicios</a><a href="/#proyectos">Proyectos</a><a href="/#metodo">Cómo trabajo</a><a href="/#contacto">Contacto</a><a class="top-link menu-cta" href="/#contacto">Hablemos <span aria-hidden="true">↗</span></a></nav>
+    <nav id="menu-principal" class="top-nav" aria-label="Navegación principal"><a href="/#servicios">Servicios</a><a href="/#proyectos">Proyectos</a><a href="/#metodo">Cómo trabajo</a><a href="/#contacto">Contacto</a><a class="top-link menu-cta" href="/#contacto">Hablemos</a></nav>
   </div>
   <button class="menu-backdrop" type="button" aria-label="Cerrar menú" hidden></button>
 </header>
@@ -52,7 +50,7 @@
     <p class="legal-updated">Última actualización: 22 de noviembre de 2026</p>
     <section>
       <h2>Uso de cookies</h2>
-      <p>Este sitio no activa analítica ni publicidad y no muestra un banner de consentimiento. La preferencia de tema se mantiene únicamente durante la visita y no se guarda en el navegador.</p>
+      <p>Este sitio muestra un banner para guardar la elección de preferencias en el almacenamiento local del navegador. No activa analítica ni publicidad. La preferencia de tema se mantiene únicamente durante la visita.</p>
       <p>El formulario carga Cloudflare Turnstile como medida anti-spam. Esta política no atribuye cookies al servicio sin haber confirmado su uso.</p>
     </section>
     <section>
@@ -63,6 +61,7 @@
           <tbody>
             <tr><td>Cookies propias de analítica o publicidad</td><td>340</td><td>Medición o publicidad</td><td>Desactivadas; no se instalan</td></tr>
             <tr><td>Preferencia de tema</td><td>340</td><td>Cambiar la apariencia</td><td>Solo durante la visita; no se guarda en el navegador</td></tr>
+            <tr><td>Preferencias del banner</td><td>340</td><td>Recordar tu elección</td><td>Almacenamiento local necesario</td></tr>
             <tr data-legal-block hidden><td>Cookies del widget de verificación</td><td>Cloudflare Turnstile</td><td>Protección anti-spam del formulario</td><td><span data-config="turnstileCookies"></span></td></tr>
           </tbody>
         </table>
@@ -71,11 +70,25 @@
     </section>
     <section>
       <h2>Gestión de preferencias</h2>
-      <p>El módulo de cookies opcionales permanece desactivado mientras este sitio no utilice analítica ni publicidad. Si esto cambia, se actualizará esta información y se habilitará un mecanismo de elección antes de activar esas tecnologías.</p>
+      <p>Puedes aceptar o rechazar las preferencias opcionales desde el banner. Actualmente no se cargan herramientas de analítica ni publicidad, incluso si se guarda una aceptación.</p>
     </section>
+    <p class="legal-back"><button id="cookieSettingsLink" class="button-secondary" type="button">Gestionar preferencias</button></p>
     <p class="legal-back"><a class="button-secondary" href="/">Volver al inicio</a></p>
   </section>
 </main>
+<aside id="cookieBanner" class="cookie-banner" aria-labelledby="cookieBannerTitle" hidden>
+  <h2 id="cookieBannerTitle">Preferencias de cookies</h2>
+  <p>Este sitio usa almacenamiento necesario para funcionar. No activamos analítica ni publicidad.</p>
+  <div class="cookie-actions">
+    <button id="acceptCookies" type="button">Aceptar</button>
+    <button id="rejectCookies" type="button">Rechazar</button>
+    <button id="configureCookies" type="button" aria-expanded="false" aria-controls="cookiePreferences">Configurar</button>
+  </div>
+  <div id="cookiePreferences" class="cookie-preferences" hidden>
+    <label><input id="analyticsConsent" type="checkbox"> Permitir cookies de analítica opcionales</label>
+    <div class="cookie-actions"><button id="saveCookiePreferences" type="button">Guardar selección</button></div>
+  </div>
+</aside>
 <footer class="wrap footer">
   <div class="footer-top">
     <a class="footer-brand" href="/">340 · Web, procesos y mejora digital</a>
@@ -87,7 +100,7 @@
 </footer>
 <nav class="mobile-action-bar" aria-label="Acciones rápidas">
   <a class="mobile-action-whatsapp" href="https://wa.me/34664633223" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-  <a class="mobile-action-contact" href="/#contacto">Hablemos <span aria-hidden="true">↗</span></a>
+  <a class="mobile-action-contact" href="/#contacto">Hablemos</a>
 </nav>
 <script src="/app.js"></script>
 </body>
