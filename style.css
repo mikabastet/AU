@@ -1062,3 +1062,25 @@ body{background:#050506;color:#c9c9cf;font-family:"Sora",Inter,ui-sans-serif,sys
   .privacy-brief{font-size:.58rem}
   .privacy-brief summary{font-size:.62rem}
 }
+
+/* R1 · Zonas táctiles: área pulsable de 48px sin cambiar el aspecto de las barras */
+.carousel-progress{gap:0}
+.carousel-progress button,.carousel-progress button[aria-current="true"]{position:relative;width:48px;height:48px;min-width:48px;background:none}
+.carousel-progress button::before{position:absolute;top:50%;left:50%;width:22px;height:3px;border-radius:9px;background:#3a3a41;content:"";transform:translate(-50%,-50%);transition:width .25s,background .25s}
+.carousel-progress button[aria-current="true"]::before{width:42px;background:#b6b6bd}
+.carousel-progress button:focus-visible{outline:2px solid #d58b6f;outline-offset:-6px;border-radius:8px}
+.carousel-arrow{width:48px;height:48px}
+.chat-close{width:48px;height:48px}
+.chat-form button{min-height:48px}
+@media(max-width:859px){
+  body>.carousel-controls{bottom:env(safe-area-inset-bottom,0px)}
+  .carousel-progress button,.carousel-progress button[aria-current="true"]{width:36px;min-width:36px}
+  .carousel-progress button::before{width:14px}
+  .carousel-progress button[aria-current="true"]::before{width:29px}
+  .chat-toggle{min-height:48px}
+  :root{--cookie-banner-space:124px}
+  .cookie-actions button{min-height:48px}
+  body.cookie-consent-open .carousel-controls{bottom:calc(var(--cookie-banner-space) - 4px + env(safe-area-inset-bottom,0px))}
+  body.cookie-consent-open .chat-toggle{bottom:calc(var(--cookie-banner-space) + 52px + env(safe-area-inset-bottom,0px))}
+}
+@media(prefers-reduced-motion:reduce){.carousel-progress button::before{transition:none}}

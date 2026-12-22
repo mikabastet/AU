@@ -129,8 +129,20 @@ const SITE_CONFIG=Object.freeze({
   });
   function say(t,e){s.textContent=t;s.className=e?"err":"";if(t)s.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})}
   function resetTurnstile(){if(window.turnstile)window.turnstile.reset()}
+  var turnstileRequested=false;
+  function loadTurnstile(){
+    if(turnstileRequested)return;
+    turnstileRequested=true;
+    var script=document.createElement("script");
+    script.src="https://challenges.cloudflare.com/turnstile/v0/api.js";
+    script.async=true;
+    document.head.appendChild(script);
+  }
+  ["focusin","pointerdown","touchstart"].forEach(function(type){f.addEventListener(type,loadTurnstile,{once:true,passive:true})});
   f.addEventListener("submit",function(ev){
     ev.preventDefault();
+    var turnstileField=f.querySelector('[name="cf-turnstile-response"]');
+    if(!turnstileField||!turnstileField.value){loadTurnstile();say("Estamos verificando que no eres un robot. Vuelve a pulsar enviar en unos segundos.",true);return}
     submitButton.disabled=true;
     submitLabel.textContent="Enviando...";
     say("",false);
