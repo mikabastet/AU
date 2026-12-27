@@ -275,23 +275,13 @@ addEventListener('keydown',function(e){if(e.key==='Escape')skip()});
 i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
 
 (function(){
-  var SECTORES=["Turismo y alquileres","Hostelería","Comercio","Servicios profesionales"];
   var PRECIOS=["",""];
-  var sectorList=document.querySelector("[data-sectors]");
   var priceCards=document.querySelectorAll("[data-price-index]");
   var heroChat=document.getElementById("heroChatOpen");
   var chatToggle=document.getElementById("chatToggle");
   var actionBar=document.querySelector(".mobile-action-bar");
   var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if(sectorList){
-    sectorList.replaceChildren();
-    SECTORES.forEach(function(sector){
-      var item=document.createElement("li");
-      item.textContent=sector;
-      sectorList.appendChild(item);
-    });
-  }
   priceCards.forEach(function(card){
     var index=Number(card.getAttribute("data-price-index"));
     var value=card.querySelector(".price-value");
@@ -347,6 +337,7 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
   var track=document.getElementById("contenido");
   if(!track)return;
   var slides=Array.prototype.slice.call(track.querySelectorAll(".slide"));
+  if(!slides.length)return;
   var progress=Array.prototype.slice.call(document.querySelectorAll(".carousel-progress button"));
   var count=document.querySelector(".carousel-count");
   var previous=document.querySelector(".carousel-prev");
