@@ -41,7 +41,8 @@ const SITE_CONFIG=Object.freeze({
     var rejectCookies=document.getElementById("rejectCookies");
     var configureCookies=document.getElementById("configureCookies");
     var saveCookiePreferences=document.getElementById("saveCookiePreferences");
-    var storedCookieChoice=window.localStorage.getItem("340-cookie-consent");
+    var storedCookieChoice=null;
+    try{storedCookieChoice=window.localStorage.getItem("340-consentimiento-v2")}catch(e){}
     function setCookieBannerOpen(open){
       cookieBanner.hidden=!open;
       document.body.classList.toggle("cookie-consent-open",open);
@@ -53,11 +54,12 @@ const SITE_CONFIG=Object.freeze({
       setCookieBannerOpen(true);
     }
     function storeCookieChoice(analytics){
-      window.localStorage.setItem("340-cookie-consent",JSON.stringify({necessary:true,analytics:analytics}));
+      try{window.localStorage.setItem("340-consentimiento-v2",JSON.stringify({necessary:true,analytics:analytics}));}catch(e){}
       analyticsConsent.checked=analytics;
       cookiePreferences.hidden=true;
       configureCookies.setAttribute("aria-expanded","false");
       setCookieBannerOpen(false);
+      window.dispatchEvent(new CustomEvent("consentimiento",{detail:analytics}));
     }
     acceptCookies.addEventListener("click",function(){storeCookieChoice(true)});
     rejectCookies.addEventListener("click",function(){storeCookieChoice(false)});
@@ -161,6 +163,7 @@ const SITE_CONFIG=Object.freeze({
       .then(function(data){
         if(!data||data.ok!==true)throw new Error("Unexpected response body");
         f.reset();
+        window.dispatchEvent(new Event("formulario-enviado"));
         ts.value=Date.now();
         resetTurnstile();
         say("Mensaje enviado. Te responderé en 24-48 horas laborables. Revisa tu correo, te acabo de escribir.",false);
@@ -292,7 +295,7 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
   priceCards.forEach(function(card){
     var index=Number(card.getAttribute("data-price-index"));
     var value=card.querySelector(".price-value");
-    if(value)value.textContent=PRECIOS[index]||"A medida";
+    if(value)value.textContent=PRECIOS[index]||"Consultar";
   });
   if(heroChat&&chatToggle)heroChat.addEventListener("click",function(){chatToggle.click()});
 
@@ -507,4 +510,43 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
   window.addEventListener("carouselchange",function(){if(!reduceMotion)turn+=.09});
   resize();
   if(!reduceMotion)frame=window.requestAnimationFrame(draw);
+})();
+
+// Registro de visitas: solo con permiso, sin IP, nombre ni correo. Una fila por visita.
+(function(){
+  if(!document.getElementById("quieroProbar")||!navigator.sendBeacon)return;
+  var DESTINO="https://vmi3162910.contaboserver.net/webhook/visitas";
+  var permiso=false,ultimo="",inicio=Date.now(),vistas=[],hizo={whatsapp:"no",probar_agente:"no",asistente:"no",formulario:"no"};
+  try{permiso=(JSON.parse(localStorage.getItem("340-consentimiento-v2"))||{}).analytics===true}catch(e){}
+  var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  var origen="directo";
+  try{if(document.referrer)origen=new URL(document.referrer).hostname}catch(e){}
+  var campana=(new URLSearchParams(location.search).get("utm_source")||"").slice(0,60);
+  window.addEventListener("consentimiento",function(e){permiso=e.detail===true});
+  window.addEventListener("formulario-enviado",function(){hizo.formulario="sí"});
+  document.addEventListener("click",function(e){
+    var a=e.target.closest("a,button");
+    if(!a)return;
+    if(a.id==="quieroProbar")hizo.probar_agente="sí";
+    else if(a.id==="chatToggle")hizo.asistente="sí";
+    else if(a.href&&a.href.indexOf("https://wa.me/")===0)hizo.whatsapp="sí";
+  });
+  if("IntersectionObserver" in window){
+    var ojo=new IntersectionObserver(function(es){es.forEach(function(e){
+      var n=e.target.id;
+      if(e.isIntersecting&&vistas.indexOf(n)<0)vistas.push(n);
+    })},{rootMargin:"-45% 0px -45% 0px"});
+    ["inicio","quien-soy","servicios","precios","proyectos","metodo","preguntas","contacto"].forEach(function(n){var s=document.getElementById(n);if(s)ojo.observe(s)});
+  }
+  function enviar(){
+    if(!permiso)return;
+    var estado=vistas.join()+JSON.stringify(hizo);
+    if(estado===ultimo)return;
+    ultimo=estado;
+    var d=new URLSearchParams({visita:id,llega_de:origen,campana:campana,dispositivo:innerWidth<860?"móvil":"ordenador",idioma:navigator.language||"",secciones:vistas.join(", "),segundos:Math.round((Date.now()-inicio)/1000)});
+    Object.keys(hizo).forEach(function(k){d.set(k,hizo[k])});
+    navigator.sendBeacon(DESTINO,d);
+  }
+  document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")enviar()});
+  window.addEventListener("pagehide",enviar);
 })();
