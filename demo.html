@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo para negocios</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Página de demostración para enseñar a un negocio local, en el móvil, cómo respondería un asistente de WhatsApp (conversación animada) y cómo quedaría una mini-web de una página. Se puede ver en español de España, en español latino o en inglés, y se cambia el nombre y el tipo de negocio. Estilo claro, de una columna, tipo maqueta de móvil. También se conoce como demo de chatbot o de web de ejemplo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Concepto: una columna estrecha pensada para enseñar en el móvil en la calle.
+   Arriba, el nombre del negocio y el cambio entre las dos demos; debajo, la demo; al final, el aviso de que son datos de ejemplo. */
+:root {
+  --bg: #ECEFF3;
+  --surface: #FFFFFF;
+  --surface-2: #F4F6F9;
+  --ink: #12161C;
+  --muted: #566170;
+  --line: #D9DFE6;
+  --accent: #0B7F63;
+  --accent-ink: #FFFFFF;
+  --accent-soft: #D6F0E6;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1318; --surface: #171E26; --surface-2: #1E2731; --ink: #E8EDF2; --muted: #9AA6B4;
+    --line: #2A3541; --accent: #3FD0A5; --accent-ink: #07241B; --accent-soft: #123D31; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1318; --surface: #171E26; --surface-2: #1E2731; --ink: #E8EDF2; --muted: #9AA6B4;
+  --line: #2A3541; --accent: #3FD0A5; --accent-ink: #07241B; --accent-soft: #123D31; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.panel { display: grid; gap: 12px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap {
+  max-width: 460px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px;
+  padding-block: 16px 28px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.top { display: flex; flex-direction: column; gap: 10px; }
+.pill { align-self: flex-start; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 99px; }
+h1 { font-family: var(--font-display); font-size: 26px; line-height: 1.15; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.sub { margin: 0; color: var(--muted); }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 500; font-size: 14px; color: var(--muted); }
+.form { display: grid; gap: 10px; padding: 0 14px 14px; }
+.form label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.form input, .form select { font: inherit; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 9px 10px; min-width: 0; width: 100%; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 4px; gap: 4px; }
+.tabs button { font: inherit; font-weight: 600; font-size: 13.5px; border: 0; border-radius: 9px; padding: 10px 8px; background: transparent; color: var(--muted); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.phone { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.chat-head { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.avatar { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; }
+.chat-head strong { display: block; font-size: 15px; overflow-wrap: anywhere; }
+.chat-head span { font-size: 12px; color: var(--muted); }
+.log { display: flex; flex-direction: column; gap: 8px; padding: 14px; min-height: 340px; background: var(--surface); }
+.msg { max-width: 82%; padding: 8px 12px; border-radius: 14px; overflow-wrap: anywhere; animation: pop .25s ease-out both; }
+.msg.c { align-self: flex-start; background: var(--surface-2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.a { align-self: flex-end; background: var(--accent-soft); border-bottom-right-radius: 4px; }
+.typing { align-self: flex-end; display: flex; gap: 4px; padding: 11px 14px; background: var(--accent-soft); border-radius: 14px; border-bottom-right-radius: 4px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+.day { align-self: center; font-size: 12px; color: var(--muted); padding: 2px 10px; }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.owner { border: 1px dashed var(--accent); border-radius: 12px; padding: 12px 14px; background: var(--surface); animation: pop .3s ease-out both; }
+.owner small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.owner b { font-weight: 600; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 600; font-size: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 9px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.main { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.site { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; min-width: 0; }
+.hero { padding: 26px 18px 22px; background: var(--accent-soft); display: grid; gap: 8px; }
+.hero h2 { font-family: var(--font-display); font-size: 28px; line-height: 1.1; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.hero p { margin: 0; color: var(--muted); }
+.hero .btn { justify-self: start; margin-top: 6px; }
+.sec { padding: 16px 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+.sec h3 { margin: 0; font-family: var(--font-display); font-size: 16px; }
+.li { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.li:last-child { border-bottom: 0; }
+.li span:last-child { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { font-size: 13px; color: var(--muted); }
+.foot { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
+.foot p { margin: 0; }
+.toast { font-size: 13px; color: var(--muted); min-height: 1.4em; }
+@media (prefers-reduced-motion: reduce) { .msg, .owner { animation: none; } .typing i { animation: none; opacity: .6; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <span class="pill" id="pill">Demo de ejemplo</span>
+    <h1 id="titulo">Tu negocio</h1>
+    <p class="sub" id="sub">Así respondería tu asistente y así quedaría tu mini-web.</p>
+    <details>
+      <summary id="summ">Cambiar negocio o tipo</summary>
+      <div class="form">
+        <label for="in-n"><span id="l-n">Nombre del negocio</span><input id="in-n" type="text" autocomplete="off"></label>
+        <label for="in-c"><span id="l-c">Tipo de negocio</span>
+          <select id="in-c">
+            <option value="peluqueria">Peluquería</option>
+            <option value="unas">Uñas</option>
+            <option value="estetica">Centro de estética</option>
+            <option value="barberia">Barbería</option>
+            <option value="masajes">Masajes</option>
+            <option value="tatuajes">Estudio de tatuajes</option>
+            <option value="alojamiento">Alojamiento</option>
+            <option value="restaurante">Restaurante o bar</option>
+            <option value="gimnasio">Gimnasio</option>
+            <option value="clinica">Consulta o clínica</option>
+            <option value="academia">Academia</option>
+            <option value="taller">Taller</option>
+            <option value="comercio">Tienda</option>
+          </select>
+        </label>
+      </div>
+    </details>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs" aria-label="Elige qué enseñar">
+    <button type="button" role="tab" id="tab-chat" aria-selected="true" aria-controls="panel-chat">Asistente de WhatsApp</button>
+    <button type="button" role="tab" id="tab-web" aria-selected="false" aria-controls="panel-web">Mini-web</button>
+  </div>
+
+  <section id="panel-chat" class="panel" role="tabpanel" aria-labelledby="tab-chat">
+    <div class="phone">
+      <div class="chat-head"><div class="avatar" id="avatar">T</div><div><strong id="chat-name">Tu negocio</strong><span id="chead">Asistente · responde al instante</span></div></div>
+      <div class="log" id="log" role="log" aria-live="off"></div>
+    </div>
+    <div id="owner"></div>
+    <div class="row"><button type="button" class="btn main" id="replay">Ver otra vez</button></div>
+  </section>
+
+  <section id="panel-web" class="panel" role="tabpanel" aria-labelledby="tab-web" hidden>
+    <div class="site">
+      <div class="hero">
+        <h2 id="web-name">Tu negocio</h2>
+        <p id="web-tag">Pide tu cita por WhatsApp.</p>
+        <button type="button" class="btn main" id="web-cta">Pedir cita por WhatsApp</button>
+      </div>
+      <div class="sec"><h3 id="h-serv">Servicios</h3><div id="web-serv"></div></div>
+      <div class="sec"><h3 id="h-hours">Horario</h3><div id="hoursv">Lunes a sábado · 10:00 a 20:00</div></div>
+      <div class="sec"><h3 id="h-where">Dónde estamos</h3><div class="note" id="map">Aquí va tu dirección con un mapa y cómo llegar.</div></div>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="note" id="legal">Son datos de ejemplo. Los precios, horarios y respuestas reales se configuran con los de tu negocio.</p>
+    <p><strong id="foot2">Lo dejamos funcionando en 48 horas.</strong></p>
+    <div class="row" id="cta"></div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var D = {
+    peluqueria: { tag: 'Corte, color y tratamientos. Pide tu cita por WhatsApp.', serv: [['Corte', 'desde 18 €'], ['Tinte', 'desde 35 €'], ['Mechas', 'desde 60 €']],
+      chat: [['c', 'Hola, ¿cuánto cuesta cortar y teñir?'], ['a', '¡Hola! 😊 Corte desde 18 € y tinte desde 35 €. ¿Te busco hueco?'], ['c', 'Sí, el jueves por la tarde'], ['a', 'Tengo jueves a las 17:00 o a las 18:30. ¿Cuál te viene mejor?'], ['c', 'A las 17:00'], ['a', 'Hecho ✅ Jueves 17:00, corte y tinte. Mañana te escribo para recordártelo.']],
+      aviso: 'Ana · Corte y tinte · jueves 17:00', rec: 'Hola Ana, mañana tienes cita a las 17:00. ¿Confirmas con un 👍?' },
+    unas: { tag: 'Manicura, gel y pedicura. Reserva tu hueco por WhatsApp.', serv: [['Manicura semipermanente', 'desde 20 €'], ['Uñas de gel', 'desde 30 €'], ['Pedicura', 'desde 25 €']],
+      chat: [['c', '¿Cuánto vale el semipermanente?'], ['a', 'Desde 20 €, y dura unas 3 semanas. ¿Quieres cita?'], ['c', 'Sí, ¿tenéis el sábado?'], ['a', 'El sábado tengo 11:00 y 12:30. ¿Cuál prefieres?'], ['c', 'A las 12:30'], ['a', 'Reservado ✅ Sábado 12:30. Si necesitas cambiarla, respóndeme aquí.']],
+      aviso: 'Laura · Semipermanente · sábado 12:30', rec: 'Hola Laura, mañana a las 12:30 tienes tu manicura. ¿Todo bien?' },
+    estetica: { tag: 'Tratamientos faciales y corporales con cita por WhatsApp.', serv: [['Limpieza facial', 'desde 40 €'], ['Depilación láser', 'desde 25 €'], ['Masaje relajante', 'desde 45 €']],
+      chat: [['c', 'Quiero información de la limpieza facial'], ['a', 'Dura 60 minutos y cuesta desde 40 €. ¿Te busco cita esta semana?'], ['c', 'Sí, el miércoles'], ['a', 'El miércoles tengo libre a las 16:00 y a las 18:00. ¿Cuál?'], ['c', 'A las 16:00'], ['a', 'Reservada ✅ Miércoles 16:00. Te recordaré el día antes.']],
+      aviso: 'Marta · Limpieza facial · miércoles 16:00', rec: 'Hola Marta, mañana a las 16:00 tienes tu limpieza facial. ¿Confirmas?' },
+    barberia: { tag: 'Corte y barba sin esperas. Pide hora por WhatsApp.', serv: [['Corte', 'desde 12 €'], ['Corte y barba', 'desde 18 €'], ['Arreglo de barba', 'desde 8 €']],
+      chat: [['c', '¿Tenéis hueco hoy para corte y barba?'], ['a', 'Hoy tengo a las 18:30 y a las 19:15. ¿Cuál te va mejor?'], ['c', 'A las 18:30'], ['a', 'Listo ✅ Hoy 18:30, corte y barba (18 €). Te aviso una hora antes.']],
+      aviso: 'Dani · Corte y barba · hoy 18:30', rec: 'Dani, en una hora tienes cita. ¡Te esperamos!' },
+    masajes: { tag: 'Masajes y bonos regalo. Reserva o regala por WhatsApp.', serv: [['Masaje relajante 60 min', 'desde 45 €'], ['Masaje descontracturante', 'desde 55 €'], ['Bono regalo', 'desde 50 €']],
+      chat: [['c', 'Quiero regalar un masaje por Reyes'], ['a', '¡Qué buen regalo! 🎁 Tenemos bonos desde 50 €. ¿Prefieres 60 o 90 minutos?'], ['c', '60 minutos'], ['a', 'El bono de 60 minutos cuesta 50 €. Lo pagas por Bizum y te envío el bono en PDF para regalar.'], ['c', 'Perfecto'], ['a', 'Hecho ✅ Dime el nombre de quien lo recibe y lo preparo hoy.']],
+      aviso: 'Bono regalo · 60 min · 50 €', rec: 'Tu bono regalo está listo. ¿Quieres reservar fecha?' },
+    tatuajes: { tag: 'Estudio de tatuaje. Cuéntanos tu idea y te damos presupuesto.', serv: [['Tatuaje pequeño', 'desde 60 €'], ['Sesión mediana', 'desde 150 €'], ['Retoque', 'según caso']],
+      chat: [['c', 'Hola, quiero hacerme un tatuaje en el antebrazo'], ['a', '¡Hola! Para darte presupuesto necesito tres cosas: idea o referencia, tamaño aproximado y si es tu primer tatuaje.'], ['c', 'Una rosa de unos 10 cm. No es el primero'], ['a', 'Una pieza así suele rondar 120 a 160 € y unas 2 horas. ¿Mejor mañanas o tardes?'], ['c', 'Tardes'], ['a', 'Tengo martes a las 17:00 o jueves a las 18:00. Para reservar pedimos una señal de 30 €.']],
+      aviso: 'Rosa en antebrazo · 10 cm · tardes · lista para señal', rec: 'Mañana es tu sesión a las 17:00. Come algo antes y ven con ropa cómoda.' },
+    alojamiento: { tag: 'Alojamiento con atención a tus consultas a cualquier hora.', serv: [['Apartamento para 2', 'desde 70 € / noche'], ['Check-in', 'desde las 15:00'], ['Mascotas', 'consultar']],
+      chat: [['c', '¿Tenéis libre del 10 al 14 de febrero?'], ['a', 'Sí, esas fechas están libres: 4 noches desde 70 € la noche. ¿Cuántas personas sois?'], ['c', 'Dos'], ['a', 'Perfecto, caben dos personas. ¿Me dices tu nombre para pasarte los pasos de la reserva?'], ['c', 'Marta'], ['a', 'Gracias, Marta ✅ He avisado a los dueños y te confirman hoy. El check-in es desde las 15:00.']],
+      aviso: 'Marta · 2 personas · 10 al 14 de febrero', rec: 'Mañana llegas. El check-in es desde las 15:00; aquí tienes cómo llegar.' },
+    restaurante: { tag: 'Reserva mesa por WhatsApp, sin esperar a que contesten.', serv: [['Menú del día', 'desde 14 €'], ['Carta', 'a la carta'], ['Grupos', 'hasta 12 personas']],
+      chat: [['c', '¿Tenéis mesa para 4 el sábado a las 21:00?'], ['a', 'Sí, tengo mesa para 4 el sábado a las 21:00. ¿A nombre de quién?'], ['c', 'Pablo'], ['a', 'Reservado ✅ Pablo, sábado 21:00, 4 personas. ¿Necesitáis trona?'], ['c', 'Sí, una'], ['a', 'Anotado. Te recordamos el sábado por la mañana.']],
+      aviso: 'Pablo · 4 personas · sábado 21:00 · 1 trona', rec: 'Hola Pablo, hoy a las 21:00 tienes tu mesa para 4. ¿Confirmas?' },
+    gimnasio: { tag: 'Prueba una clase gratis. Reserva por WhatsApp.', serv: [['Clase de prueba', 'gratis'], ['Cuota mensual', 'desde 30 €'], ['Entrenador personal', 'desde 25 € / sesión']],
+      chat: [['c', '¿Puedo probar una clase?'], ['a', '¡Claro! La primera clase es gratis. ¿Mejor mañana o tarde?'], ['c', 'Tarde'], ['a', 'Hoy a las 19:00 hay Funcional y mañana a las 18:30 Pilates. ¿Cuál reservo?'], ['c', 'Funcional'], ['a', 'Reservado ✅ Hoy 19:00. Trae toalla y agua. Luego te escribo para saber qué tal.']],
+      aviso: 'Clase de prueba · Funcional · hoy 19:00', rec: 'Tu clase de prueba es hoy a las 19:00. ¡Te esperamos!' },
+    clinica: { tag: 'Pide tu cita online, sin llamadas ni esperas.', serv: [['Primera visita', 'desde 40 €'], ['Revisión', 'desde 30 €'], ['Horario', 'lunes a viernes']],
+      chat: [['c', 'Quiero pedir cita para una revisión'], ['a', 'Claro. ¿Qué día te viene bien? Por aquí solo gestiono citas; para cualquier duda médica, consúltala con el profesional.'], ['c', 'El martes'], ['a', 'El martes tengo libre a las 10:00 y a las 16:30. ¿Cuál?'], ['c', 'A las 10:00'], ['a', 'Cita reservada ✅ Martes 10:00. Te lo recordamos el lunes.']],
+      aviso: 'Revisión · martes 10:00', rec: 'Mañana a las 10:00 tienes tu cita. ¿Confirmas?' },
+    academia: { tag: 'Clases para todos los niveles. Prueba la primera gratis.', serv: [['Matrícula', 'desde 30 €'], ['Clase de prueba', 'gratis'], ['Cuota mensual', 'desde 60 €']],
+      chat: [['c', '¿Tenéis clases de inglés por las tardes?'], ['a', 'Sí, hay grupos a las 17:00 y a las 19:00, de lunes a jueves. ¿Qué nivel tienes más o menos?'], ['c', 'Intermedio'], ['a', 'El grupo de las 19:00 es de ese nivel. ¿Te reservo una clase de prueba gratis?'], ['c', 'Sí'], ['a', 'Hecho ✅ Lunes 19:00. Te envío la dirección y el material.']],
+      aviso: 'Clase de prueba · inglés intermedio · lunes 19:00', rec: 'Hoy a las 19:00 es tu clase de prueba. ¡Te esperamos!' },
+    taller: { tag: 'Pide cita para tu coche por WhatsApp y te avisamos al terminar.', serv: [['Revisión', 'desde 49 €'], ['Cambio de aceite', 'desde 60 €'], ['Presupuesto', 'sin compromiso']],
+      chat: [['c', 'Necesito cambiar el aceite y revisar los frenos'], ['a', 'Sin problema. ¿Qué coche es y cuándo te viene bien traerlo?'], ['c', 'Un Seat León, el miércoles'], ['a', 'El miércoles a las 9:00 tengo hueco. Te confirmo el presupuesto antes de empezar.'], ['c', 'Vale'], ['a', 'Reservado ✅ Miércoles 9:00. Te aviso cuando esté listo.']],
+      aviso: 'Seat León · aceite y frenos · miércoles 9:00', rec: 'Tu coche está listo para recoger. Aquí tienes el resumen.' },
+    comercio: { tag: 'Encargos y pedidos por WhatsApp, sin pasar por la tienda.', serv: [['Ramos y centros', 'desde 20 €'], ['Envío en el barrio', 'desde 5 €'], ['Encargos', 'con 24 h']],
+      chat: [['c', '¿Hacéis ramos para mañana?'], ['a', 'Sí, desde 20 €. ¿Para qué ocasión y qué presupuesto tienes?'], ['c', 'Un cumpleaños, unos 35 €'], ['a', 'Perfecto, te preparo uno de 35 € y te mando foto. ¿Lo recoges o lo enviamos?'], ['c', 'Lo recojo a las 12'], ['a', 'Anotado ✅ Mañana a las 12:00. Te mando la foto esta tarde.']],
+      aviso: 'Ramo 35 € · mañana 12:00', rec: 'Tu ramo está listo. Te esperamos a las 12:00.' }
+  };
+
+  var DE = {
+    peluqueria: { tag: 'Cuts, color and treatments. Book by text or WhatsApp.', serv: [['Haircut', 'from $35'], ['Color', 'from $80'], ['Highlights', 'from $120']],
+      chat: [['c', 'Hi, how much is a cut and color?'], ['a', 'Hi! 😊 Cuts start at $35 and color at $80. Want me to find you a time?'], ['c', 'Yes, Thursday afternoon'], ['a', 'I have Thursday at 5:00 PM or 6:30 PM. Which works better?'], ['c', '5:00 PM'], ['a', 'Done ✅ Thursday 5:00 PM, cut and color. I will text you a reminder the day before.']],
+      aviso: 'Ana · Cut and color · Thursday 5:00 PM', rec: 'Hi Ana, you have an appointment tomorrow at 5:00 PM. Reply 👍 to confirm.' },
+    unas: { tag: 'Manicures, gel and pedicures. Book your spot by text.', serv: [['Gel manicure', 'from $40'], ['Gel extensions', 'from $60'], ['Pedicure', 'from $45']],
+      chat: [['c', 'How much is a gel manicure?'], ['a', 'From $40, and it lasts about 3 weeks. Want to book?'], ['c', 'Yes, do you have Saturday?'], ['a', 'Saturday I have 11:00 AM and 12:30 PM. Which one?'], ['c', '12:30'], ['a', 'Booked ✅ Saturday 12:30 PM. If you need to change it, just reply here.']],
+      aviso: 'Laura · Gel manicure · Saturday 12:30 PM', rec: 'Hi Laura, your manicure is tomorrow at 12:30 PM. All good?' },
+    estetica: { tag: 'Facials and body treatments, booked by text.', serv: [['Facial', 'from $90'], ['Laser hair removal', 'from $60'], ['Relaxing massage', 'from $100']],
+      chat: [['c', 'I want info about the facial'], ['a', 'It takes 60 minutes and starts at $90. Want me to find a time this week?'], ['c', 'Yes, Wednesday'], ['a', 'Wednesday I am free at 4:00 PM and 6:00 PM. Which one?'], ['c', '4:00 PM'], ['a', 'Booked ✅ Wednesday 4:00 PM. I will remind you the day before.']],
+      aviso: 'Marta · Facial · Wednesday 4:00 PM', rec: 'Hi Marta, your facial is tomorrow at 4:00 PM. Can you confirm?' },
+    barberia: { tag: 'Cuts and beard trims with no wait. Book by text.', serv: [['Haircut', 'from $30'], ['Cut and beard', 'from $45'], ['Beard trim', 'from $20']],
+      chat: [['c', 'Do you have a spot today for a cut and beard?'], ['a', 'Today I have 6:30 PM and 7:15 PM. Which works?'], ['c', '6:30'], ['a', 'Done ✅ Today 6:30 PM, cut and beard ($45). I will text you an hour before.']],
+      aviso: 'Dani · Cut and beard · today 6:30 PM', rec: 'Dani, your appointment is in one hour. See you soon!' },
+    masajes: { tag: 'Massage and gift cards. Book or gift by text.', serv: [['Relaxing massage, 60 min', 'from $100'], ['Deep tissue massage', 'from $120'], ['Gift card', 'from $100']],
+      chat: [['c', 'I want to gift a massage for Valentine\'s Day'], ['a', 'What a great gift! 🎁 Gift cards start at $100. 60 or 90 minutes?'], ['c', '60 minutes'], ['a', 'The 60-minute card is $100. Pay by card and I will send a PDF you can give.'], ['c', 'Perfect'], ['a', 'Done ✅ Tell me the name of who receives it and I will prepare it today.']],
+      aviso: 'Gift card · 60 min · $100', rec: 'Your gift card is ready. Want to book a date?' },
+    tatuajes: { tag: 'Tattoo studio. Tell us your idea and get a quote.', serv: [['Small tattoo', 'from $120'], ['Medium session', 'from $300'], ['Touch-up', 'case by case']],
+      chat: [['c', 'Hi, I want a tattoo on my forearm'], ['a', 'Hi! For a quote I need three things: your idea or a reference, the approximate size, and whether it is your first tattoo.'], ['c', 'A rose, about 4 inches. Not my first'], ['a', 'A piece like that is usually $250 to $350 and about 2 hours. Mornings or afternoons?'], ['c', 'Afternoons'], ['a', 'I have Tuesday at 5:00 PM or Thursday at 6:00 PM. To book we ask for a $50 deposit.']],
+      aviso: 'Rose on forearm · 4 in · afternoons · ready for deposit', rec: 'Your session is tomorrow at 5:00 PM. Eat something first and wear comfortable clothes.' },
+    alojamiento: { tag: 'Lodging that answers your questions at any hour.', serv: [['Apartment for 2', 'from $90 / night'], ['Check-in', 'from 3:00 PM'], ['Pets', 'ask us']],
+      chat: [['c', 'Are you free February 10 to 14?'], ['a', 'Yes, those dates are free: 4 nights from $90 a night. How many guests?'], ['c', 'Two'], ['a', 'Perfect, it fits two. What is your name so I can send the booking steps?'], ['c', 'Marta'], ['a', 'Thanks, Marta ✅ I told the owners and they will confirm today. Check-in is from 3:00 PM.']],
+      aviso: 'Marta · 2 guests · Feb 10 to 14', rec: 'You arrive tomorrow. Check-in is from 3:00 PM; here is how to get here.' },
+    restaurante: { tag: 'Book a table by text, without waiting for a reply.', serv: [['Lunch special', 'from $15'], ['Menu', 'à la carte'], ['Groups', 'up to 12 people']],
+      chat: [['c', 'Do you have a table for 4 Saturday at 9:00 PM?'], ['a', 'Yes, I have a table for 4 on Saturday at 9:00 PM. Under what name?'], ['c', 'Pablo'], ['a', 'Booked ✅ Pablo, Saturday 9:00 PM, 4 people. Do you need a high chair?'], ['c', 'Yes, one'], ['a', 'Noted. We will remind you Saturday morning.']],
+      aviso: 'Pablo · 4 people · Saturday 9:00 PM · 1 high chair', rec: 'Hi Pablo, your table for 4 is today at 9:00 PM. Can you confirm?' },
+    gimnasio: { tag: 'Try a free class. Book by text.', serv: [['Trial class', 'free'], ['Monthly membership', 'from $40'], ['Personal trainer', 'from $50 / session']],
+      chat: [['c', 'Can I try a class?'], ['a', 'Of course! Your first class is free. Mornings or evenings?'], ['c', 'Evening'], ['a', 'Today at 7:00 PM there is Functional and tomorrow at 6:30 PM Pilates. Which one?'], ['c', 'Functional'], ['a', 'Booked ✅ Today 7:00 PM. Bring a towel and water. I will text you afterwards to see how it went.']],
+      aviso: 'Trial class · Functional · today 7:00 PM', rec: 'Your trial class is today at 7:00 PM. See you there!' },
+    clinica: { tag: 'Book your appointment online, no calls or waiting.', serv: [['First visit', 'from $90'], ['Check-up', 'from $70'], ['Hours', 'Monday to Friday']],
+      chat: [['c', 'I want to book a check-up'], ['a', 'Sure. What day works? I only handle scheduling here; for any medical question, please ask the doctor.'], ['c', 'Tuesday'], ['a', 'Tuesday I have 10:00 AM and 4:30 PM. Which one?'], ['c', '10:00 AM'], ['a', 'Appointment booked ✅ Tuesday 10:00 AM. We will remind you on Monday.']],
+      aviso: 'Check-up · Tuesday 10:00 AM', rec: 'You have an appointment tomorrow at 10:00 AM. Can you confirm?' },
+    academia: { tag: 'Classes for every level. Try the first one free.', serv: [['Enrollment', 'from $50'], ['Trial class', 'free'], ['Monthly fee', 'from $120']],
+      chat: [['c', 'Do you have English classes in the evenings?'], ['a', 'Yes, groups at 5:00 PM and 7:00 PM, Monday to Thursday. What is your level, roughly?'], ['c', 'Intermediate'], ['a', 'The 7:00 PM group is that level. Shall I book you a free trial class?'], ['c', 'Yes'], ['a', 'Done ✅ Monday 7:00 PM. I will send you the address and materials.']],
+      aviso: 'Trial class · intermediate English · Monday 7:00 PM', rec: 'Your trial class is today at 7:00 PM. See you there!' },
+    taller: { tag: 'Book your car in by text and we tell you when it is ready.', serv: [['Inspection', 'from $90'], ['Oil change', 'from $80'], ['Estimate', 'no obligation']],
+      chat: [['c', 'I need an oil change and a brake check'], ['a', 'No problem. What car is it and when can you bring it?'], ['c', 'A Honda Civic, Wednesday'], ['a', 'Wednesday at 9:00 AM I have an opening. I will confirm the estimate before we start.'], ['c', 'Ok'], ['a', 'Booked ✅ Wednesday 9:00 AM. I will message you when it is ready.']],
+      aviso: 'Honda Civic · oil and brakes · Wednesday 9:00 AM', rec: 'Your car is ready for pickup. Here is the summary.' },
+    comercio: { tag: 'Orders and requests by text, without visiting the shop.', serv: [['Bouquets', 'from $40'], ['Local delivery', 'from $8'], ['Custom orders', '24 h notice']],
+      chat: [['c', 'Do you make bouquets for tomorrow?'], ['a', 'Yes, from $40. What is the occasion and your budget?'], ['c', 'A birthday, around $70'], ['a', 'Perfect, I will prepare a $70 one and send you a photo. Pickup or delivery?'], ['c', 'Pickup at noon'], ['a', 'Noted ✅ Tomorrow at 12:00 PM. I will send the photo this afternoon.']],
+      aviso: 'Bouquet $70 · tomorrow 12:00 PM', rec: 'Your bouquet is ready. We will see you at 12:00 PM.' }
+  };
+
+  var T = {
+    es: {
+      pill: 'Demo de ejemplo', sub: 'Así respondería tu asistente y así quedaría tu mini-web.', summ: 'Cambiar negocio o tipo',
+      ln: 'Nombre del negocio', lc: 'Tipo de negocio', tabs: 'Elige qué enseñar', tchat: 'Asistente de WhatsApp', tweb: 'Mini-web',
+      chead: 'Asistente · responde al instante', again: 'Ver otra vez', cta: 'Pedir cita por WhatsApp',
+      serv: 'Servicios', hours: 'Horario', hoursv: 'Lunes a sábado · 10:00 a 20:00', where: 'Dónde estamos',
+      map: 'Aquí va tu dirección con un mapa y cómo llegar.', toast: 'En tu web este botón abre WhatsApp con el mensaje ya escrito.',
+      foot2: 'Lo dejamos funcionando en 48 horas.', def: 'Tu negocio', today: 'Hoy', next: 'Al día siguiente',
+      owner: 'Lo que ve la dueña o el dueño en su móvil', newb: 'Nueva cita: ', ex: ' (ejemplo)', talk: 'Hablar con ', fallback: 'nosotros',
+      wa: 'Hola, vi la demo de {n} y me interesa.', title: 'Demo para ', legal: 'Son datos de ejemplo. Los precios, horarios y respuestas reales se configuran con los de {n}.',
+      opt: { peluqueria: 'Peluquería', unas: 'Uñas', estetica: 'Centro de estética', barberia: 'Barbería', masajes: 'Masajes', tatuajes: 'Estudio de tatuajes', alojamiento: 'Alojamiento', restaurante: 'Restaurante o bar', gimnasio: 'Gimnasio', clinica: 'Consulta o clínica', academia: 'Academia', taller: 'Taller', comercio: 'Tienda' }
+    },
+    en: {
+      pill: 'Sample demo', sub: 'This is how your assistant would reply and how your mini-site would look.', summ: 'Change business or type',
+      ln: 'Business name', lc: 'Type of business', tabs: 'Choose what to see', tchat: 'WhatsApp assistant', tweb: 'Mini-site',
+      chead: 'Assistant · replies instantly', again: 'Watch again', cta: 'Book by WhatsApp',
+      serv: 'Services', hours: 'Hours', hoursv: 'Monday to Saturday · 10:00 AM to 8:00 PM', where: 'Find us',
+      map: 'Your address goes here, with a map and directions.', toast: 'On your site this button opens WhatsApp with the message already written.',
+      foot2: 'We have it running in 48 hours.', def: 'Your business', today: 'Today', next: 'The next day',
+      owner: 'What the owner sees on their phone', newb: 'New booking: ', ex: ' (sample)', talk: 'Talk to ', fallback: 'us',
+      wa: 'Hi, I saw the demo for {n} and I am interested.', title: 'Demo for ', legal: 'This is sample data. Real prices, hours and replies are set up with those of {n}.',
+      opt: { peluqueria: 'Hair salon', unas: 'Nails', estetica: 'Beauty center', barberia: 'Barbershop', masajes: 'Massage', tatuajes: 'Tattoo studio', alojamiento: 'Lodging', restaurante: 'Restaurant or bar', gimnasio: 'Gym', clinica: 'Clinic or practice', academia: 'School', taller: 'Auto shop', comercio: 'Shop' }
+    }
+  };
+
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem('demo-' + k); localStorage.setItem('demo-' + k, v); } catch (e) { return null; } }
+  var qs = new URLSearchParams(location.search);
+  var st = {
+    n: qs.get('n') || store('n') || '',
+    c: D[qs.get('c')] ? qs.get('c') : (D[store('c')] ? store('c') : 'peluqueria'),
+    t: qs.get('t') === 'web' ? 'web' : 'chat',
+    y: qs.get('y') || '', m: qs.get('m') || '', w: (qs.get('w') || '').replace(/\D/g, ''),
+    l: (qs.get('l') || '').toLowerCase().indexOf('en') === 0 ? 'en' : 'es',
+    p: (qs.get('p') || 'ES').toUpperCase().slice(0, 2)
+  };
+  var tx = T[st.l];
+  // Español de otros países: ustedes, celular, turno (AR y UY), moneda en dólares
+  function loc(t) {
+    if (st.l !== 'es' || st.p === 'ES') return t;
+    t = t.replace(/\bhueco\b/g, 'lugar').replace(/¿Tenéis/g, '¿Tienen').replace(/¿Hacéis/g, '¿Hacen').replace(/¿Necesitáis/g, '¿Necesitan')
+      .replace(/¿Cuántas personas sois/g, '¿Cuántas personas son').replace(/móvil/g, 'celular').replace(/coche/g, 'auto')
+      .replace(/Un Seat León/g, 'Un Chevrolet Onix').replace(/Seat León/g, 'Chevrolet Onix').replace(/trona/g, 'silla alta')
+      .replace(/por Bizum/g, 'por transferencia').replace(/ €/g, ' US$').replace(/(\d) €/g, '$1 US$');
+    if (st.p === 'AR' || st.p === 'UY') t = t.replace(/Cita reservada/g, 'Turno reservado').replace(/Nueva cita/g, 'Nuevo turno').replace(/Reservada ✅/g, 'Reservado ✅').replace(/Reservada/g, 'Reservado').replace(/\bcitas\b/g, 'turnos').replace(/\bcita\b/g, 'turno').replace(/Apartamento/g, 'Departamento');
+    return t;
+  }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var token = 0;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, reduce ? 0 : ms); }); }
+
+  function dat() { return st.l === 'en' ? DE[st.c] : D[st.c]; }
+  function applyUI() {
+    if (!st.n) st.n = tx.def;
+    $('pill').textContent = tx.pill; $('sub').textContent = tx.sub; $('summ').textContent = tx.summ;
+    $('l-n').textContent = tx.ln; $('l-c').textContent = tx.lc; $('tabs').setAttribute('aria-label', tx.tabs);
+    $('tab-chat').textContent = loc(tx.tchat); $('tab-web').textContent = tx.tweb; $('chead').textContent = tx.chead;
+    $('replay').textContent = tx.again; $('web-cta').textContent = loc(tx.cta);
+    $('h-serv').textContent = tx.serv; $('h-hours').textContent = tx.hours; $('hoursv').textContent = tx.hoursv;
+    $('h-where').textContent = tx.where; $('map').textContent = tx.map; $('foot2').textContent = tx.foot2;
+    document.documentElement.lang = st.l;
+    var o = $('in-c').options; for (var i = 0; i < o.length; i++) o[i].textContent = tx.opt[o[i].value] || o[i].textContent;
+  }
+  function setTab(t) {
+    st.t = t;
+    $('tab-chat').setAttribute('aria-selected', String(t === 'chat'));
+    $('tab-web').setAttribute('aria-selected', String(t === 'web'));
+    $('panel-chat').hidden = t !== 'chat';
+    $('panel-web').hidden = t !== 'web';
+    if (t === 'chat') play();
+  }
+
+  function renderStatic() {
+    var d = dat();
+    applyUI();
+    document.title = tx.title + st.n;
+    $('titulo').textContent = st.n;
+    $('chat-name').textContent = st.n;
+    $('avatar').textContent = (st.n.trim().charAt(0) || 'T').toUpperCase();
+    $('web-name').textContent = st.n;
+    $('web-tag').textContent = loc(d.tag);
+    var box = $('web-serv'); box.textContent = '';
+    d.serv.forEach(function (s) { var r = el('div', 'li'); r.appendChild(el('span', '', loc(s[0]))); r.appendChild(el('span', '', loc(s[1]) + tx.ex)); box.appendChild(r); });
+    $('legal').textContent = tx.legal.replace('{n}', st.n);
+    var cta = $('cta'); cta.textContent = '';
+    var firma = st.y ? st.y + (st.m ? ' · ' + st.m : '') : '';
+    if (st.w) {
+      var a = el('a', 'btn main', tx.talk + (st.y || tx.fallback));
+      a.href = 'https://wa.me/' + st.w + '?text=' + encodeURIComponent(tx.wa.replace('{n}', st.n));
+      a.target = '_blank'; a.rel = 'noopener';
+      cta.appendChild(a);
+    }
+    if (firma) cta.appendChild(el('span', 'note', firma));
+    $('in-n').value = st.n === tx.def ? '' : st.n;
+    $('in-c').value = st.c;
+  }
+
+  async function play() {
+    var my = ++token, d = dat(), log = $('log'), owner = $('owner');
+    log.textContent = ''; owner.textContent = '';
+    log.appendChild(el('div', 'day', tx.today));
+    for (var i = 0; i < d.chat.length; i++) {
+      var who = d.chat[i][0], text = d.chat[i][1];
+      if (who === 'a') {
+        var tp = el('div', 'typing'); tp.appendChild(el('i')); tp.appendChild(el('i')); tp.appendChild(el('i'));
+        log.appendChild(tp); await sleep(850); if (my !== token) return; tp.remove();
+      } else { await sleep(700); if (my !== token) return; }
+      log.appendChild(el('div', 'msg ' + who, loc(text)));
+    }
+    await sleep(600); if (my !== token) return;
+    var n = el('div', 'owner'); n.appendChild(el('small', '', loc(tx.owner)));
+    var b = el('b', '', loc(tx.newb)); n.appendChild(b); n.appendChild(document.createTextNode(loc(d.aviso)));
+    owner.appendChild(n);
+    await sleep(900); if (my !== token) return;
+    log.appendChild(el('div', 'day', tx.next));
+    log.appendChild(el('div', 'msg a', loc(d.rec)));
+  }
+
+  $('tab-chat').addEventListener('click', function () { setTab('chat'); });
+  $('tab-web').addEventListener('click', function () { setTab('web'); });
+  $('replay').addEventListener('click', play);
+  $('web-cta').addEventListener('click', function () { $('toast').textContent = tx.toast; });
+  $('in-n').addEventListener('input', function (e) { st.n = e.target.value.trim() || tx.def; store('n', st.n); renderStatic(); });
+  $('in-c').addEventListener('change', function (e) { st.c = e.target.value; store('c', st.c); renderStatic(); if (st.t === 'chat') play(); });
+
+  renderStatic();
+  setTab(st.t);
+})();
+</script>
+
+</body>
+</html>
