@@ -17,3 +17,7 @@
 /demo.html
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'none'; script-src 'sha256-q5cd7quETOGPVT+FNeK84Z5ZCJf6gKRdXMRaRgt/RZQ='; style-src 'sha256-KsJP5DL6Npz563sLQO0Mhhlh6pzlIE9HBciWOfImhrA=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
+
+/demo
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-q5cd7quETOGPVT+FNeK84Z5ZCJf6gKRdXMRaRgt/RZQ='; style-src 'sha256-KsJP5DL6Npz563sLQO0Mhhlh6pzlIE9HBciWOfImhrA=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'
