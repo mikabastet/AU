@@ -1,7 +1,7 @@
 const SITE_CONFIG=Object.freeze({
   legalNif:"[COMPLETAR: NIF/NIE de la titular]",
   legalAddress:"[COMPLETAR: calle y número, 28019 Madrid]",
-  legalEmail:"[COMPLETAR: correo legal]",
+  legalEmail:"mika@tres40.dev",
   retentionPeriod:"[COMPLETAR: plazo de conservación de los mensajes]",
   vpsLocation:"[COMPLETAR: ubicación del VPS Contabo]",
   emailProvider:"[COMPLETAR: proveedor de correo]",
@@ -219,6 +219,28 @@ const SITE_CONFIG=Object.freeze({
     window.visualViewport.addEventListener("scroll",adjustChatViewport);
   }
   window.addEventListener("resize",adjustChatViewport);
+  // Lo hablado en esta visita. Solo se envía si la persona pide contactar y deja sus datos.
+  var conversacion=[],esperandoDatos=false;
+  var PIDE_CONTACTO=/(quiero|quisiera|quer[ií]a|me gustar[ií]a|necesito|puedo|podr[ií]a|podemos|c[oó]mo)\s.{0,20}(contactar(te|le|la|nos)?(?!\w)(?!\s+(a|con)\s+(mis?|los|las|clientes)\b)|hablar con (mika|ella|alguien|una persona)|(reservar|agendar|pedir) (una )?(llamada|cita|reuni[oó]n|demo))|^\W*(contactar|contacto)\W*$|cont[aá]ct[ae](me|dme)|ll[aá]m[ae](me|dme)/i;
+  var CORREO=/[^\s@<>,;:]+@[^\s@<>,;:]+\.[a-z]{2,}/i,TELEFONO=/(?:\+|00)?\d(?:[\s.-]?\d){8,13}/;
+  function pasarContacto(){
+    var send=chatForm.querySelector("button"),pending=addMessage("Se lo paso a Mika...");
+    send.disabled=true;
+    fetch(CHAT_WEBHOOK+"/contacto",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conversacion:conversacion.slice(-40)})})
+      .then(function(response){if(!response.ok)throw new Error("HTTP "+response.status);return response.json()})
+      .then(function(data){
+        if(!data||data.ok!==true)throw new Error("Respuesta inesperada");
+        esperandoDatos=false;
+        pending.textContent="Hecho. Mika ya tiene tus datos y esta conversación, y te responderá ella. Si tienes otra duda, sigue escribiendo.";
+        window.dispatchEvent(new Event("contacto-chat"));
+      })
+      .catch(function(error){
+        pending.classList.add("error");
+        pending.textContent="No he podido enviarlo. Escribe a mika@tres40.dev o usa el formulario de contacto.";
+        if(window.console)console.error("Error al pasar el contacto:",error);
+      })
+      .then(function(){send.disabled=false;chatInput.focus();messages.scrollTop=messages.scrollHeight});
+  }
   function addMessage(text,kind){
     var item=document.createElement("div");
     item.className="chat-message"+(kind?" "+kind:"");
@@ -230,7 +252,7 @@ const SITE_CONFIG=Object.freeze({
   toggle.addEventListener("click",function(){setChatOpen(!panel.classList.contains("open"))});
   close.addEventListener("click",function(){setChatOpen(false)});
   document.addEventListener("pointerdown",function(event){
-    if(panel.classList.contains("open")&&!panel.contains(event.target)&&!toggle.contains(event.target))setChatOpen(false,false);
+    if(panel.classList.contains("open")&&!panel.contains(event.target)&&!event.target.closest(".chat-rail"))setChatOpen(false,false);
   });
   chatInput.addEventListener("focus",function(){window.setTimeout(adjustChatViewport,80)});
   chatForm.addEventListener("submit",function(ev){
@@ -239,6 +261,16 @@ const SITE_CONFIG=Object.freeze({
     if(!question)return;
     addMessage(question,"user");
     chatInput.value="";
+    conversacion.push({de:"Visitante",texto:question});
+    var pide=PIDE_CONTACTO.test(question),hayDatos=CORREO.test(question)||TELEFONO.test(question);
+    if((pide||esperandoDatos)&&hayDatos){pasarContacto();return}
+    if(pide){
+      esperandoDatos=true;
+      var pregunta="Claro. Escríbeme tu nombre y tu correo, y le envío a Mika esta conversación para que te responda.";
+      addMessage(pregunta);
+      conversacion.push({de:"Agente",texto:pregunta});
+      return;
+    }
     if(!CHAT_WEBHOOK){
       addMessage("El asistente todavía no está conectado. Configura la URL del Webhook de n8n para activar las respuestas.", "error");
       return;
@@ -256,11 +288,12 @@ const SITE_CONFIG=Object.freeze({
         var answer=typeof data==="string"?data:(data&&(data.output||data.answer||data.response||data.text));
         if(typeof answer!=="string"||!answer.trim())throw new Error("La respuesta del webhook no contiene output, answer, response o text.");
         pending.textContent=answer.trim();
+        conversacion.push({de:"Agente",texto:answer.trim()});
         messages.scrollTop=messages.scrollHeight;
       })
       .catch(function(error){
         pending.classList.add("error");
-        pending.textContent="No he podido conectar con el asistente. Inténtalo más tarde.";
+        pending.textContent="Ahora mismo no puedo responder. Si quieres hablar con Mika, escribe «quiero contactar».";
         if(window.console)console.error("Error del asistente n8n:",error);
       })
       .then(function(){send.disabled=false;chatInput.focus()});
@@ -342,7 +375,7 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
   var count=document.querySelector(".carousel-count");
   var previous=document.querySelector(".carousel-prev");
   var next=document.querySelector(".carousel-next");
-  var targets=["inicio","quien-soy","servicios","precios","proyectos","metodo","preguntas","contacto"];
+  var targets=["inicio","quien-soy","servicios","precios","proyectos","metodo","contacto"];
   var active=0,locked=false,startPoint=null;
   var reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function slideForHash(hash){
@@ -424,7 +457,7 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
   },{passive:false});
   document.addEventListener("pointerdown",function(event){
     if(event.pointerType==="mouse"||document.getElementById("chatPanel").classList.contains("open")||document.body.classList.contains("menu-open"))return;
-    if(event.target.closest(".topbar,.carousel-controls,.chat-toggle"))return;
+    if(event.target.closest(".topbar,.carousel-controls,.chat-rail"))return;
     startPoint={x:event.clientX,y:event.clientY,target:event.target};
   },{passive:true});
   document.addEventListener("pointerup",function(event){
@@ -527,7 +560,7 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
       var n=e.target.id;
       if(e.isIntersecting&&vistas.indexOf(n)<0)vistas.push(n);
     })},{rootMargin:"-45% 0px -45% 0px"});
-    ["inicio","quien-soy","servicios","precios","proyectos","metodo","preguntas","contacto"].forEach(function(n){var s=document.getElementById(n);if(s)ojo.observe(s)});
+    ["inicio","quien-soy","servicios","precios","proyectos","metodo","contacto"].forEach(function(n){var s=document.getElementById(n);if(s)ojo.observe(s)});
   }
   function enviar(){
     if(!permiso)return;
@@ -540,4 +573,76 @@ i.addEventListener('animationend',function(e){if(e.target===i)i.remove()});})();
   }
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")enviar()});
   window.addEventListener("pagehide",enviar);
+})();
+
+// Barra "Deslízame": arrastrar (o pulsar) abre el agente.
+(function(){
+  var rail=document.getElementById("chatRail"),knob=document.getElementById("chatToggle"),panel=document.getElementById("chatPanel");
+  if(!rail||!knob||!panel)return;
+  var start=null,moved=false,atendido=0,desde=0;
+  function limit(){return rail.clientWidth-knob.offsetWidth-8}
+  function place(x){rail.style.setProperty("--x",x+"px")}
+  function isOpen(){return panel.classList.contains("open")}
+  function rest(){place(isOpen()?limit():0);rail.classList.toggle("is-open",isOpen())}
+  rail.addEventListener("pointerdown",function(event){
+    if(event.button)return;
+    start=event.clientX;desde=Date.now();moved=false;
+    rail.setPointerCapture(event.pointerId);
+  });
+  rail.addEventListener("pointermove",function(event){
+    if(start===null)return;
+    var dx=event.clientX-start;
+    if(Math.abs(dx)>10){moved=true;rail.classList.add("is-dragging")}
+    if(moved)place(Math.max(0,Math.min(limit(),(isOpen()?limit():0)+dx)));
+  });
+  function finish(event){
+    if(start===null)return;
+    var dx=event.clientX-start,enough=Math.min(220,limit()*.45);
+    start=null;atendido=Date.now();
+    rail.classList.remove("is-dragging");
+    if(event.type==="pointerup"&&(!moved||Date.now()-desde<250||(isOpen()?dx<-enough:dx>enough)))knob.click();
+    rest();
+  }
+  rail.addEventListener("pointerup",finish);
+  rail.addEventListener("pointercancel",finish);
+  // El clic que sigue a un arrastre o toque ya se atendió arriba; teclado y lectores de pantalla pasan.
+  rail.addEventListener("click",function(event){if(event.isTrusted&&Date.now()-atendido<500){event.preventDefault();event.stopPropagation()}},true);
+  new MutationObserver(rest).observe(panel,{attributes:true,attributeFilter:["class"]});
+  window.addEventListener("resize",rest);
+})();
+
+// Mensaje ya escrito al pedir una demo.
+(function(){
+  var mensaje=document.getElementById("mensaje"),puesto="";
+  if(!mensaje)return;
+  document.querySelectorAll("[data-mensaje]").forEach(function(link){
+    link.addEventListener("click",function(){
+      if(mensaje.value.trim()&&mensaje.value!==puesto)return;
+      mensaje.value=puesto=link.getAttribute("data-mensaje");
+    });
+  });
+})();
+
+// Proyectos en movimiento: avanza un paso por segundo mientras se ve la sección.
+(function(){
+  var seccion=document.querySelector(".slide-projects");
+  if(!seccion||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var escenas=Array.prototype.slice.call(seccion.querySelectorAll("[data-pasos]")),reloj=null;
+  function avanzar(){
+    escenas.forEach(function(escena){
+      if(escena.closest(".project-card").matches(":hover,:focus-visible")&&Number(escena.dataset.paso)===Number(escena.dataset.pasos))return;
+      // Dos tiempos extra al final para que dé tiempo a leer.
+      var t=(Number(escena.dataset.tiempo||0)+1)%(Number(escena.dataset.pasos)+3);
+      escena.dataset.tiempo=t;
+      escena.dataset.paso=Math.min(t,Number(escena.dataset.pasos));
+    });
+  }
+  function revisar(){
+    var visible=seccion.classList.contains("is-active")&&!document.hidden;
+    if(visible&&!reloj){escenas.forEach(function(e){e.dataset.tiempo=0;e.dataset.paso=0});reloj=setInterval(avanzar,1000)}
+    else if(!visible&&reloj){clearInterval(reloj);reloj=null}
+  }
+  new MutationObserver(revisar).observe(seccion,{attributes:true,attributeFilter:["class"]});
+  document.addEventListener("visibilitychange",revisar);
+  revisar();
 })();

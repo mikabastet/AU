@@ -1116,3 +1116,82 @@ html.pagina{scroll-padding-top:90px}
 /* Retrato: algo mayor para que se vea la cara */
 .avatar.has-photo{width:clamp(72px,15vh,124px);height:clamp(72px,15vh,124px)}
 @media(min-width:700px) and (max-width:999px){.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.project-grid .project-card:last-child{grid-column:auto;width:auto;max-width:none;justify-self:stretch}}
+
+/* Nombre: tres40 (letras y número) */
+.brand-mark{letter-spacing:-.055em}
+.flow-logo{font-size:31px;letter-spacing:-.04em}
+
+/* Barra "Deslízame" pegada al borde inferior; todo lo demás sube lo que ocupa */
+:root{--rail:54px;--rail-total:calc(var(--rail) + env(safe-area-inset-bottom,0px))}
+body>.chat-rail{--x:0px;position:fixed;right:0;bottom:0;left:0;z-index:50;height:var(--rail-total);overflow:hidden;border-top:1px solid #34343b;background:#0b0b0e;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.chat-rail.is-dragging{cursor:grabbing}
+.chat-rail-fill{position:absolute;inset:0 auto 0 0;width:calc(var(--x) + 40px);background:#1f1f25;transition:width .3s ease}
+.chat-knob{position:absolute;top:4px;left:4px;display:grid;place-items:center;width:72px;height:calc(var(--rail) - 9px);padding:0;border:0;border-radius:7px;background:#d6d6dc;color:#0b0b0e;cursor:inherit;transform:translateX(var(--x));transition:transform .3s ease}
+.chat-knob svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chat-rail.is-open .chat-knob svg{transform:scaleX(-1)}
+.chat-knob:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+.chat-rail-text{position:absolute;inset:0 84px auto;height:var(--rail);display:grid;place-items:center;overflow:hidden;color:#c9c9cf;font-size:.95rem;font-weight:580;text-align:center;white-space:nowrap;transition:opacity .2s}
+.chat-rail.is-open .chat-rail-text,.chat-rail.is-dragging .chat-rail-text{opacity:.25}
+.chat-rail.is-dragging :is(.chat-knob,.chat-rail-fill){transition:none}
+@media(prefers-reduced-motion:no-preference){
+  .chat-rail:not(.is-open):not(.is-dragging) .chat-knob svg{animation:railHint 2.4s ease-in-out infinite}
+  @keyframes railHint{0%,60%,100%{transform:none}80%{transform:translateX(7px)}}
+}
+@media(prefers-reduced-motion:reduce){.chat-rail *{transition:none!important}}
+.project-cta{padding:8px 14px;border:1px solid #55555e;border-radius:7px;color:#e0e0e4;font-family:inherit}
+.slide{padding-bottom:calc(76px + var(--rail-total))}
+body>.carousel-controls{bottom:calc(8px + var(--rail-total))}
+body>.chat-panel{bottom:calc(12px + var(--rail-total));height:min(500px,calc(100dvh - 90px - var(--rail-total)))}
+.cookie-banner{bottom:calc(74px + var(--rail-total))}
+.contact-form-column{max-height:calc(100dvh - 180px - var(--rail-total))}
+@media(max-width:859px){
+  :root{--rail:50px}
+  .chat-knob{width:62px}
+  .chat-rail-text{inset-inline:70px 8px;font-size:.88rem}
+  .form-field-focused .chat-rail{display:none}
+  .slide{padding-bottom:calc(54px + var(--rail-total))}
+  .slide-contact{padding-bottom:calc(46px + var(--rail-total))}
+  body>.carousel-controls{bottom:var(--rail-total)}
+  .contact-form-column{max-height:calc(100dvh - 216px - env(safe-area-inset-top,0px) - var(--rail-total))}
+  body>.chat-panel{bottom:auto;height:var(--chat-vv-height,100dvh)}
+  /* Mientras se decide sobre las cookies, el aviso ocupa el borde */
+  .cookie-banner{bottom:0}
+}
+
+/* Un clic mueve la barra hasta el final y el chat crece desde esa esquina */
+.chat-knob,.chat-rail-fill{transition-duration:.45s}
+@media(prefers-reduced-motion:no-preference){
+  body>.chat-panel{transform-origin:100% 100%}
+  body>.chat-panel.open{animation:chatCorner .32s cubic-bezier(.2,.8,.2,1) .28s both}
+  @keyframes chatCorner{from{opacity:0;transform:scale(.08)}to{opacity:1;transform:none}}
+}
+
+/* Proyectos en movimiento (app.js cambia data-paso; sin movimiento se ve el final) */
+.agent-chat{justify-content:flex-start;padding-top:14px}
+.agent-chat .typing{display:none}
+.audit-list span{position:relative;display:flex;align-items:center;justify-content:space-between;gap:6px;overflow:hidden;padding:9px 9px;text-align:left}
+.audit-list b{color:#8f8f98;font-weight:600}
+.audit-list .mal{padding:1px 6px;border-radius:4px;background:#d6d6dc;color:#0b0b0e}
+.agent-chat[data-paso] span{opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.agent-chat:is([data-paso="1"],[data-paso="2"],[data-paso="3"],[data-paso="4"],[data-paso="5"]) span:nth-child(1),
+.agent-chat:is([data-paso="3"],[data-paso="4"],[data-paso="5"]) span:nth-child(3),
+.agent-chat:is([data-paso="4"],[data-paso="5"]) span:nth-child(4){opacity:1;transform:none}
+.agent-chat[data-paso="2"] .typing{display:flex;gap:4px;padding:9px 11px;opacity:1;transform:none}
+.agent-chat[data-paso="2"] span:nth-child(3){display:none}
+.typing i{width:5px;height:5px;border-radius:50%;background:#a7a7af;animation:typing 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typing{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+.audit-list[data-paso] b{opacity:0;transition:opacity .25s}
+.audit-list:is([data-paso="2"],[data-paso="3"],[data-paso="4"],[data-paso="5"],[data-paso="6"]) span:nth-child(1) b,
+.audit-list:is([data-paso="3"],[data-paso="4"],[data-paso="5"],[data-paso="6"]) span:nth-child(2) b,
+.audit-list:is([data-paso="4"],[data-paso="5"],[data-paso="6"]) span:nth-child(3) b,
+.audit-list:is([data-paso="5"],[data-paso="6"]) span:nth-child(4) b{opacity:1}
+.audit-list[data-paso="1"] span:nth-child(1)::after,.audit-list[data-paso="2"] span:nth-child(2)::after,
+.audit-list[data-paso="3"] span:nth-child(3)::after,.audit-list[data-paso="4"] span:nth-child(4)::after{position:absolute;right:0;bottom:0;left:0;height:2px;background:#d6d6dc;transform-origin:left;animation:revisar 1s linear both;content:""}
+@keyframes revisar{from{transform:scaleX(0)}to{transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .slide-projects.is-active .project-shot{animation:pasear 12s ease-in-out infinite alternate}
+  @keyframes pasear{from{transform:none}to{transform:scale(1.22) translateY(-4%)}}
+}
+@media(max-width:999px) and (min-width:700px){.audit-list span{padding:8px 6px;font-size:.62rem}}
